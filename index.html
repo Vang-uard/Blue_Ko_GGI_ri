@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>푸른코끼리 - 사이버폭력 예방 캠페인</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ==================== STEP 1: LANDING PAGE ==================== -->
+    <div id="screen-landing" class="screen active">
+        <div class="landing-container">
+            <div class="kakao-logo-area">
+                <div class="kakao-icon">
+                    <i class="fas fa-comment"></i>
+                </div>
+                <h1>카카오톡</h1>
+                <p class="landing-subtitle">단체 채팅방에 초대되었습니다</p>
+            </div>
+            <div class="landing-form">
+                <div class="input-group">
+                    <input type="text" id="username-input" placeholder="이름을 입력해 주세요" maxlength="10" autocomplete="off">
+                </div>
+                <button id="enter-btn" class="kakao-btn" disabled>
+                    <i class="fas fa-door-open"></i> 채팅방 입장하기
+                </button>
+            </div>
+            <p class="landing-notice">※ 이 페이지는 사이버폭력 예방 캠페인의 일환입니다.</p>
+        </div>
+    </div>
+
+    <!-- ==================== STEP 2: CHAT ROOM ==================== -->
+    <div id="screen-chat" class="screen">
+        <div class="chat-wrapper">
+            <!-- Chat Header (KakaoTalk style) -->
+            <div class="chat-header">
+                <button id="exit-btn" class="exit-btn-highlight" title="나가기">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>나가기</span>
+                </button>
+                <div class="chat-title">
+                    <span class="chat-room-name">우리반 단체방</span>
+                    <span class="chat-members-count" id="members-count">6</span>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn"><i class="fas fa-search"></i></button>
+                    <button class="header-btn" id="menu-btn"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div class="chat-messages" id="chat-messages">
+                <!-- System message: entry -->
+                <div class="system-message" id="entry-message"></div>
+                <!-- Messages will be dynamically added here -->
+            </div>
+
+            <!-- Chat Input Area (decorative, user can't type) -->
+            <div class="chat-input-area">
+                <button class="input-btn"><i class="fas fa-plus"></i></button>
+                <div class="chat-input-box">
+                    <input type="text" placeholder="메시지를 입력하세요" disabled>
+                </div>
+                <button class="input-btn emoji-btn"><i class="fas fa-face-smile"></i></button>
+                <button class="input-btn"><i class="fas fa-hashtag"></i></button>
+            </div>
+        </div>
+
+        <!-- Side Menu (Slide-in) -->
+        <div class="side-menu-overlay" id="side-menu-overlay"></div>
+        <div class="side-menu" id="side-menu">
+            <div class="side-menu-content">
+                <div class="side-menu-header">
+                    <span>대화 상대</span>
+                    <span class="side-member-count" id="side-member-count">6</span>
+                </div>
+                <div class="side-menu-members" id="side-menu-members">
+                    <!-- Generated dynamically -->
+                </div>
+                <div class="side-menu-actions">
+                    <button class="side-action-btn" id="side-exit-btn">
+                        <i class="fas fa-right-from-bracket"></i>
+                        <span>나가기</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STEP 4 & 5: BLUE ELEPHANT REVEAL ==================== -->
+    <div id="screen-reveal" class="screen">
+        <div class="reveal-container">
+            <div class="reveal-content">
+                <div class="elephant-character" id="elephant-character">
+                    <img src="images/blue-elephant.png" alt="푸른코끼리">
+                </div>
+                <h2 class="reveal-title" id="reveal-title">혼자가 아니야,<br>우리가 함께할게.</h2>
+                <p class="reveal-subtitle" id="reveal-subtitle"></p>
+            </div>
+
+            <!-- Campaign Info -->
+            <div class="campaign-section" id="campaign-section">
+                <div class="campaign-card">
+                    <div class="campaign-logo">
+                        <img src="images/blue-elephant.png" alt="푸른코끼리 로고">
+                        <div class="campaign-logo-text">
+                            <strong>푸른코끼리</strong>
+                            <span>사이버폭력 예방 · 푸른나무재단</span>
+                        </div>
+                    </div>
+                    <div class="campaign-description">
+                        <p>사이버폭력은 <strong>장난이 아닙니다.</strong></p>
+                        <p>방금 경험한 것처럼, 피해자는 빠져나갈 수 없는 고통 속에 갇힙니다.<br>
+                           24시간 어디서든, 끊임없이 이어지는 폭력.</p>
+                        <p>하지만 <strong>도움을 요청할 수 있습니다.</strong></p>
+                    </div>
+
+                    <div class="help-info">
+                        <div class="help-phone">
+                            <div class="phone-icon">
+                                <i class="fas fa-phone-volume"></i>
+                            </div>
+                            <div class="phone-details">
+                                <span class="phone-label">도움이 필요할 땐?</span>
+                                <a href="tel:1588-9128" class="phone-number">1588-9128</a>
+                                <span class="phone-sub">푸른나무재단 상담전화 (평일 10:00~19:00)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="campaign-actions">
+                        <a href="https://www.bepuco.or.kr/" target="_blank" class="campaign-btn primary">
+                            <i class="fas fa-globe"></i> 푸른코끼리 공식 홈페이지
+                        </a>
+                        <button class="campaign-btn secondary" id="restart-btn">
+                            <i class="fas fa-rotate-right"></i> 처음부터 다시 체험하기
+                        </button>
+                    </div>
+
+                    <div class="campaign-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">67.4%</div>
+                            <div class="stat-label">청소년 사이버폭력<br>경험률</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24시간</div>
+                            <div class="stat-label">온라인 폭력은<br>멈추지 않습니다</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1588-9128</div>
+                            <div class="stat-label">지금 바로<br>도움을 받으세요</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="campaign-footer">
+                    <p>© 2026 푸른코끼리 사이버폭력 예방 캠페인</p>
+                    <p>본 캠페인은 사이버폭력의 심각성을 알리기 위한 교육 목적으로 제작되었습니다.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exit Confirm Modal -->
+    <div class="modal-overlay" id="exit-modal">
+        <div class="modal-box">
+            <p class="modal-text">채팅방에서 나가시겠습니까?</p>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" id="modal-cancel">취소</button>
+                <button class="modal-btn confirm" id="modal-confirm">나가기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
